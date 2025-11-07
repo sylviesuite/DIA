@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-cli:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      working-directory: ./cli
+      run: |
+        python -m pip install --upgrade pip
+        pip install -e .[dev]
+    
+    - name: Lint with ruff
+      working-directory: ./cli
+      run: |
+        ruff check .
+    
+    - name: Type check with mypy
+      working-directory: ./cli
+      run: |
+        mypy dia_core/
+      continue-on-error: true
+    
+    - name: Run tests
+      working-directory: ./cli
+      run: |
+        pytest tests/
+
+  build-ui:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install pnpm
+      run: npm install -g pnpm
+    
+    - name: Install dependencies
+      working-directory: ./ui
+      run: pnpm install
+    
+    - name: Build UI
+      working-directory: ./ui
+      run: pnpm build

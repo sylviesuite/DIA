@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIA - Defensive Instrumentation Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #2d3748;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .feature p {
+            color: #4a5568;
+        }
+        
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 30px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+        
+        .code-example pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .comparison-item h3 {
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🛡️ DIA</h1>
+            <p>Defensive Instrumentation Assistant - Automatically insert defensive checks into your Python functions</p>
+            <div class="cta-buttons">
+                <a href="https://github.com/sylviesuite/dia" class="btn btn-primary">View on GitHub</a>
+                <a href="../ui/index.html" class="btn btn-secondary">Try It Online</a>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2>Why DIA?</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: #4a5568;">
+                Developers often skip writing defensive checks due to time constraints. DIA uses AI to analyze your 
+                function's intent and automatically generates appropriate assertions and logging, making your code 
+                more robust without the manual effort.
+            </p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>🤖 AI-Powered</h3>
+                    <p>Uses Claude AI to understand your function's intent and generate context-aware defensive checks.</p>
+                </div>
+                <div class="feature">
+                    <h3>🔄 Idempotent</h3>
+                    <p>Safe to run multiple times. DIA tracks what it's added and won't duplicate checks.</p>
+                </div>
+                <div class="feature">
+                    <h3>🎯 Precise</h3>
+                    <p>Target specific functions or class methods. Works with async functions too.</p>
+                </div>
+                <div class="feature">
+                    <h3>🔒 Secure</h3>
+                    <p>Optional secret redaction ensures sensitive data doesn't reach the LLM.</p>
+                </div>
+                <div class="feature">
+                    <h3>✨ Clean Diffs</h3>
+                    <p>See exactly what will change before applying. Supports dry-run mode.</p>
+                </div>
+                <div class="feature">
+                    <h3>📦 Easy Install</h3>
+                    <p>Install via pipx or pip. No complex setup required.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #f7fafc;">
+        <div class="container">
+            <h2>Quick Start</h2>
+            
+            <div class="code-example">
+                <pre># Install DIA
+pipx install git+https://github.com/sylviesuite/dia.git#subdirectory=cli
+
+# Set your API key
+export ANTHROPIC_API_KEY=your_key_here
+
+# Run DIA on a function
+dia add-checks myfile.py:calculate_discount --dry-run
+
+# Apply changes with backup
+dia add-checks myfile.py:calculate_discount --apply --backup</pre>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Before & After</h2>
+            
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h3>Before</h3>
+                    <div class="code-example">
+                        <pre>def calculate_discount(price, discount_percent):
+    """Calculate discounted price."""
+    return price * (1 - discount_percent / 100)</pre>
+                    </div>
+                </div>
+                
+                <div class="comparison-item">
+                    <h3>After</h3>
+                    <div class="code-example">
+                        <pre>def calculate_discount(price, discount_percent):
+    """Calculate discounted price."""
+    # DIA-BEGIN:calculate_discount
+    # PRECHECK: Validate price is positive
+    assert price > 0, "Price must be positive"
+    # PRECHECK: Validate discount range
+    assert 0 <= discount_percent <= 100, \
+        "Discount must be between 0 and 100"
+    logging.debug("Calculating discount", 
+        extra={"price": price, 
+               "discount": discount_percent})
+    # DIA-END:calculate_discount
+    
+    return price * (1 - discount_percent / 100)</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #f7fafc;">
+        <div class="container">
+            <h2>Features</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h3 style="margin-top: 30px;">Command Line Options</h3>
+                <div class="code-example">
+                    <pre>dia add-checks FILE:FUNCTION [OPTIONS]
+
+Options:
+  --apply          Apply changes without confirmation
+  --backup         Create .bak backup before modifying
+  --dry-run        Show diff without making changes
+  --stdout         Print modified source to stdout
+  --model MODEL    Override default model
+  --api-key KEY    Provide API key directly
+  --redact         Redact potential secrets
+  --force          Force regeneration</pre>
+                </div>
+                
+                <h3 style="margin-top: 30px;">Supported Patterns</h3>
+                <ul style="list-style: none; padding: 20px; background: white; border-radius: 8px;">
+                    <li>✅ Regular functions: <code>file.py:function_name</code></li>
+                    <li>✅ Class methods: <code>file.py:ClassName.method_name</code></li>
+                    <li>✅ Async functions: <code>file.py:async_function</code></li>
+                    <li>✅ Async methods: <code>file.py:ClassName.async_method</code></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container" style="text-align: center;">
+            <h2>Get Started</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px; color: #4a5568;">
+                Ready to make your Python code more defensive? Install DIA today or try it in your browser.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://github.com/sylviesuite/dia" class="btn btn-primary">View on GitHub</a>
+                <a href="../ui/index.html" class="btn btn-secondary">Try It Online</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>DIA - Defensive Instrumentation Assistant</p>
+            <p style="margin-top: 10px;">
+                <a href="https://github.com/sylviesuite/dia">GitHub</a> • 
+                <a href="https://github.com/sylviesuite/dia/issues">Issues</a> • 
+                MIT License
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

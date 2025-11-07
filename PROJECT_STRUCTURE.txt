@@ -1,0 +1,43 @@
+.
+├── CONTRIBUTING.md
+├── LICENSE
+├── PROJECT_STRUCTURE.txt
+├── QUICKSTART.md
+├── README.md
+├── cli
+│   ├── README.md
+│   ├── dia.py
+│   ├── dia_core
+│   │   ├── __init__.py
+│   │   ├── generator.py
+│   │   ├── inserter.py
+│   │   ├── redact.py
+│   │   └── utils.py
+│   ├── pyproject.toml
+│   ├── pytest.ini
+│   └── tests
+│       ├── test_class_async.py
+│       ├── test_idempotent.py
+│       ├── test_imports.py
+│       └── test_inserter.py
+├── examples
+│   └── shop.py
+├── site
+│   └── index.html
+└── ui
+    ├── README.md
+    ├── index.html
+    ├── package.json
+    ├── postcss.config.js
+    ├── src
+    │   ├── App.tsx
+    │   ├── index.css
+    │   ├── lib
+    │   ├── main.tsx
+    │   └── vite-env.d.ts
+    ├── tailwind.config.ts
+    ├── tsconfig.json
+    ├── tsconfig.node.json
+    └── vite.config.ts
+
+8 directories, 32 files
